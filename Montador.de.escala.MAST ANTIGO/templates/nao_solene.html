@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Não Solene</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topo">
+    <h1>Escala Não Solene</h1>
+    <p>Montagem de celebrações simples</p>
+</div>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <form action="/salvar" method="POST">
+
+            <input type="hidden" name="tipo" value="Não Solene">
+
+            <h2>Informações</h2>
+
+            <label>Data</label>
+            <input type="text" name="data" placeholder="Ex: 10/06">
+
+            <label>Solenidade</label>
+            <input type="text" name="solenidade" placeholder="Ex: Missa Dominical">
+
+            <h2>Serviço Comum</h2>
+
+            <input type="text" name="comum1" placeholder="Coroinha 1">
+            <input type="text" name="comum2" placeholder="Coroinha 2">
+            <input type="text" name="comum3" placeholder="Coroinha 3">
+            <input type="text" name="comum4" placeholder="Coroinha 4">
+
+            <div class="botao-area">
+                <button type="submit">
+                    Salvar Escala
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

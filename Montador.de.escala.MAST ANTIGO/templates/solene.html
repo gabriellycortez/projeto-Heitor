@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Solene</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topo">
+    <h1>Escala Solene</h1>
+    <p>Montagem de celebrações solenes</p>
+</div>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <form action="/salvar" method="POST">
+
+            <input type="hidden" name="tipo" value="Solene">
+
+            <h2>Informações</h2>
+
+            <label>Data</label>
+            <input type="text" name="data" placeholder="Ex: 08/06">
+
+            <label>Solenidade</label>
+            <input type="text" name="solenidade" placeholder="Ex: Pentecostes">
+
+            <h2>Cerimoniários</h2>
+
+            <input type="text" name="cerimoniario1" placeholder="Cerimoniário 1">
+            <input type="text" name="cerimoniario2" placeholder="Cerimoniário 2">
+
+            <h2>Turiferário</h2>
+
+            <input type="text" name="turiferario" placeholder="Nome">
+
+            <h2>Navetário</h2>
+
+            <input type="text" name="navetario" placeholder="Nome">
+
+            <h2>Ceroferários</h2>
+
+            <input type="text" name="ceroferario1" placeholder="Ceroferário 1">
+            <input type="text" name="ceroferario2" placeholder="Ceroferário 2">
+
+            <h2>Serviço Comum</h2>
+
+            <input type="text" name="comum1" placeholder="Coroinha 1">
+            <input type="text" name="comum2" placeholder="Coroinha 2">
+            <input type="text" name="comum3" placeholder="Coroinha 3">
+            <input type="text" name="comum4" placeholder="Coroinha 4">
+
+            <div class="botao-area">
+                <button type="submit">
+                    Salvar Escala
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

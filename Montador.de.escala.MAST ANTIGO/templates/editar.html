@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Escala</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topo">
+    <h1>Editar Escala</h1>
+</div>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <form action="/atualizar/{{ id }}" method="POST">
+
+            <input type="hidden" name="tipo" value="{{ escala.tipo }}">
+
+            <h2>Informações</h2>
+
+            <label>Data</label>
+            <input type="text" name="data" value="{{ escala.data }}">
+
+            <label>Solenidade</label>
+            <input type="text" name="solenidade" value="{{ escala.solenidade }}">
+
+            <h2>Cerimoniários</h2>
+
+            <input type="text" name="cerimoniario1" value="{{ escala.cerimoniario1 }}">
+            <input type="text" name="cerimoniario2" value="{{ escala.cerimoniario2 }}">
+
+            <h2>Turiferário</h2>
+
+            <input type="text" name="turiferario" value="{{ escala.turiferario }}">
+
+            <h2>Navetário</h2>
+
+            <input type="text" name="navetario" value="{{ escala.navetario }}">
+
+            <h2>Ceroferários</h2>
+
+            <input type="text" name="ceroferario1" value="{{ escala.ceroferario1 }}">
+            <input type="text" name="ceroferario2" value="{{ escala.ceroferario2 }}">
+
+            <h2>Serviço Comum</h2>
+
+            <input type="text" name="comum1" value="{{ escala.comum1 }}">
+            <input type="text" name="comum2" value="{{ escala.comum2 }}">
+            <input type="text" name="comum3" value="{{ escala.comum3 }}">
+            <input type="text" name="comum4" value="{{ escala.comum4 }}">
+
+            <div class="botao-area">
+                <button type="submit">
+                    Salvar Alterações
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

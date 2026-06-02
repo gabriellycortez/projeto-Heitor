@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topo">
+    <h1>Relatório Geral</h1>
+    <p>Escalas e Estatísticas</p>
+</div>
+
+<div class="container">
+
+    <h2>Escalas Registradas</h2>
+
+    {% for id, escala in escalas %}
+
+    <div class="escala-card">
+
+        <div class="destaque">
+
+            <h3>{{ escala.solenidade }}</h3>
+
+            <p>
+                <strong>Data:</strong>
+                {{ escala.data }}
+            </p>
+
+            <p>
+                <strong>Tipo:</strong>
+                {{ escala.tipo }}
+            </p>
+
+        </div>
+
+        {% if escala.cerimoniario1 %}
+        <div class="funcao">
+            <strong>Cerimoniários:</strong>
+            {{ escala.cerimoniario1 }}
+            {% if escala.cerimoniario2 %}
+                e {{ escala.cerimoniario2 }}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if escala.turiferario %}
+        <div class="funcao">
+            <strong>Turiferário:</strong>
+            {{ escala.turiferario }}
+        </div>
+        {% endif %}
+
+        {% if escala.navetario %}
+        <div class="funcao">
+            <strong>Navetário:</strong>
+            {{ escala.navetario }}
+        </div>
+        {% endif %}
+
+        {% if escala.ceroferario1 %}
+        <div class="funcao">
+            <strong>Ceroferários:</strong>
+
+            {{ escala.ceroferario1 }}
+
+            {% if escala.ceroferario2 %}
+                e {{ escala.ceroferario2 }}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="funcao">
+            <strong>Serviço Comum:</strong>
+
+            {{ escala.comum1 }}
+
+            {% if escala.comum2 %}
+                , {{ escala.comum2 }}
+            {% endif %}
+
+            {% if escala.comum3 %}
+                , {{ escala.comum3 }}
+            {% endif %}
+
+            {% if escala.comum4 %}
+                , {{ escala.comum4 }}
+            {% endif %}
+        </div>
+
+        <div class="acoes">
+
+            <a href="/editar/{{ id }}">
+                <button class="editar-btn">
+                    Editar
+                </button>
+            </a>
+
+            <a href="/apagar/{{ id }}">
+                <button class="apagar-btn">
+                    Apagar
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <h2>Estatísticas dos Coroinhas</h2>
+
+    {% for nome, dados in estatisticas.items() %}
+
+    <div class="stats-card">
+
+        <h3>{{ nome }}</h3>
+
+        <p class="total">
+            Total de vezes:
+            {{ dados.total }}
+        </p>
+
+        <h4>Funções:</h4>
+
+        <ul>
+
+            {% for funcao, qtd in dados.funcoes.items() %}
+
+            <li>
+                {{ funcao }} —
+                {{ qtd }} vez(es)
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
